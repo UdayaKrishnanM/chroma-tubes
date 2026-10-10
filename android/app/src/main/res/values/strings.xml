@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Chroma Tubes</string>
+    <string name="title_activity_main">Chroma Tubes</string>
+    <string name="package_name">com.chromatubes.puzzle</string>
+    <string name="custom_url_scheme">com.chromatubes.puzzle</string>
+    <!-- AdMob APP id. This is Google's official TEST app id. Replace with your real one
+         (format ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY) before publishing. -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

@@ -1,0 +1,30 @@
+{
+  "name": "chroma-tubes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chroma Tubes - a relaxing color sorting puzzle",
+  "scripts": {
+    "levels": "node scripts/generate-levels.js",
+    "build": "node scripts/build.js",
+    "serve": "node scripts/serve.js",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:e2e": "npm run build && playwright test",
+    "test": "npm run test:unit && npm run test:e2e",
+    "cap:sync": "npm run build && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^8.2.1",
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/splash-screen": "^8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.5.3",
+    "@playwright/test": "^1.64.0",
+    "esbuild": "^0.28.2"
+  }
+}
