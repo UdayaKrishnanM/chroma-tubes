@@ -802,3 +802,187 @@ technical follow-up questions.
 
 Do not memorize every answer word for word. Understand the flow,
 remember the important technical terms, and explain them naturally.
+
+
+------------
+-----------
+---------------------
+
+
+1. Tell me about yourself.
+Very important
+Answer:
+
+"Good morning. I'm a Java Full Stack Developer with around 3 years of experience at Cognizant.
+
+My primary technical skills are Java, Spring Boot, Spring Data JPA, Hibernate, REST APIs, and SQL. I also have basic knowledge of Angular and frontend technologies.
+
+I have worked on backend development involving REST APIs, database operations, business logic, and application workflows.
+
+I'm particularly interested in backend development and building scalable applications. I'm currently looking for an opportunity where I can strengthen my technical skills, take more responsibilities, and contribute to real-world projects."
+
+Tip: Keep this answer between 45 and 60 seconds.
+2. Explain your current role at Cognizant.
+Answer:
+
+"I'm currently working as a Programmer Analyst at Cognizant.
+
+My work involves understanding application requirements, analyzing existing functionality, and working with application changes based on business requirements.
+
+I have experience with Java, Spring Boot, REST APIs, Spring Data JPA, and database operations.
+
+I also coordinate with team members to understand requirements, resolve issues, and ensure that application changes work as expected."
+3. What is your day-to-day responsibility?
+Answer:
+
+"My day usually starts with understanding the tasks assigned to me and discussing priorities with my team.
+
+I analyze the requirements, understand the existing application flow, and work on the required changes.
+
+Depending on the task, I work with Java, Spring Boot, REST APIs, and database operations. I also test the changes, debug issues, and coordinate with team members.
+
+At the end of the day, I provide updates on my progress and discuss any blockers."
+4. What was your biggest technical challenge?
+Answer:
+
+"One of the technical challenges I worked on was handling changing business requirements in an insurance claims application.
+
+For example, a policy verification requirement changed from an annual process to a six-month process.
+
+I had to understand the existing business logic, identify the relevant validation, and understand how the change would affect the existing workflow.
+
+The important part was implementing the updated requirement without affecting existing functionality. This helped me understand the importance of proper requirement analysis and regression testing."
+
+Why this answer works: It connects your technical knowledge with a real business requirement from your project.
+5. Tell me about a production issue you handled.
+Prepare carefully
+Don't invent a production incident if you haven't personally handled one.
+
+A safe answer if you have experience investigating application issues:
+
+"One issue I worked on involved investigating an application failure. I started by analyzing the application logs to understand where the failure was occurring.
+
+I checked the request flow, reviewed the relevant service-layer logic, and investigated whether the issue was related to the database or application logic.
+
+After identifying the possible cause, I worked on the necessary correction and verified the functionality.
+
+This experience taught me the importance of systematic debugging and checking logs before making changes."
+
+If you have never personally handled a production issue, say:
+
+"I haven't independently handled a major production incident yet, but I have experience debugging application-level issues and analyzing logs. I understand the troubleshooting process, and I'm comfortable learning and taking ownership of production issues."
+6. Tell me about a time you disagreed with a teammate.
+Answer:
+
+"During a development discussion, I had a different opinion from a teammate about how to approach a requirement.
+
+Instead of arguing, I explained my approach and listened to their reasoning.
+
+We discussed the advantages and disadvantages of both approaches and considered the impact on the existing application.
+
+Finally, we agreed on an approach that was better for the requirement and the team.
+
+I believe technical disagreements should be handled through discussion and facts rather than personal opinions."
+7. How do you handle changing client requirements?
+Answer:
+
+"First, I make sure I clearly understand the updated requirement and why the client needs the change.
+
+Then I analyze the existing application to identify which components, business logic, or database operations might be affected.
+
+After that, I implement the necessary changes, test the new functionality, and perform regression testing to ensure that existing features are not affected.
+
+If anything is unclear, I discuss it with the team before proceeding."
+8. How do you prioritize multiple tasks?
+Answer:
+
+"When I receive multiple tasks, I first understand their priority, deadlines, and business impact.
+
+I focus on critical tasks and production-related issues first, followed by tasks with upcoming deadlines.
+
+I break larger tasks into smaller activities and track their progress.
+
+If I have conflicting priorities or cannot complete everything within the given timeline, I communicate with my manager or team lead early."
+9. Why do you want to leave Cognizant?
+Very important
+Answer:
+
+"I've had a good learning experience at Cognizant, and it has helped me build a strong foundation in enterprise application development.
+
+At this stage of my career, I want to explore opportunities that provide more exposure to backend development, modern technologies, and challenging technical responsibilities.
+
+I'm not looking to leave because of any negative experience. I'm looking for the next step in my career where I can grow technically and contribute more."
+
+Important: Never criticize your current company, manager, or team.
+10. Why do you want to join Capgemini?
+Answer:
+
+"Capgemini is a well-established global technology and consulting company that works with clients across different industries.
+
+I'm interested in the opportunity because the role aligns with my experience in Java, Spring Boot, REST APIs, and backend development.
+
+I believe this position would allow me to work on challenging enterprise applications, improve my technical skills, and contribute using my existing experience.
+
+That's why I'm interested in joining Capgemini."
+11. What are your strengths?
+Answer:
+
+"My main strengths are problem-solving, adaptability, and willingness to learn.
+
+When I receive a new requirement, I try to understand the problem before jumping into implementation.
+
+I'm also comfortable learning new technologies and adapting to changing requirements.
+
+Another strength is that I try to take responsibility for the tasks assigned to me and complete them within the expected timeline."
+12. What is one technical area you are improving?
+Answer:
+
+"Currently, I'm focusing on improving my system design and advanced Spring Boot knowledge.
+
+I already have a foundation in Java, Spring Boot, REST APIs, and database operations.
+
+I'm now learning how to design scalable applications, handle concurrent requests, improve application performance, and understand distributed systems.
+
+I believe improving these areas will help me become a stronger backend developer."
+13. Why should we hire you?
+Very important
+Answer:
+
+"I believe I would be a good fit for this role because my technical background aligns with the requirements.
+
+I have experience with Java, Spring Boot, REST APIs, Spring Data JPA, Hibernate, and SQL.
+
+I understand layered architecture, business logic implementation, database interactions, and application workflows.
+
+I'm also adaptable, willing to learn, and comfortable working with a team.
+
+I can contribute using my existing knowledge while continuously improving my technical skills."
+14. What was your most important contribution?
+Answer:
+
+"One of my important contributions was working on business requirement changes in the insurance claims application.
+
+The application had different approval workflows depending on policy requirements and coverage amounts.
+
+I was involved in understanding the requirements and identifying the relevant backend business logic that needed to be updated.
+
+This helped me understand how business requirements translate into backend implementation and how important it is to maintain existing functionality while introducing changes."
+
+If you personally implemented a particular workflow or validation, explain exactly what you changed. Don't claim ownership of the entire application.
+15. Explain a feature you developed from requirement to release.
+Very important
+Answer:
+
+"One feature I worked on involved updating the policy verification requirement.
+
+Initially, the verification process followed an annual schedule, but the client required it to happen every six months.
+
+First, I understood the updated requirement and analyzed the existing validation logic.
+
+Then I identified the relevant Service layer logic and made the necessary changes to support the updated verification interval.
+
+After implementation, I tested the functionality with different scenarios and checked that the existing workflow was not affected.
+
+Once the changes were verified, they could proceed through the team's review and release process."
+
+Only describe this as a feature you developed end to end if you actually handled the implementation and testing through release. Otherwise, describe your actual level of involvement.
