@@ -1,0 +1,619 @@
+1. Your introduction
+Recommended: 4.5/5
+Your current introduction has the right direction, but it has three issues:
+- It ends abruptly at “Alongside my professional experience.”
+- “When needed I perform DevOps work too” is vague and may invite questions about tools and deployment.
+- “Theoretical exposure” is honest, but say it confidently. Don't make it sound like you know nothing about Angular.
+Here's the version I'd recommend:
+Good afternoon. I'm Udaya Krishnan, currently working at Cognizant as a Java Full Stack Developer, with nearly three years of experience including my internship.
+
+My primary technical skills are Java, Spring Boot, Spring Data JPA, Hibernate, REST APIs, Spring Security, JWT, and SQL. I also have foundational, theoretical knowledge of Angular, although my professional experience and stronger expertise are mainly on the backend.
+
+In my current role, I have been involved in enterprise application development, primarily working on backend business logic, REST API development, database queries, and implementing changes based on business requirements. I also have exposure to application build and deployment workflows.
+
+Alongside my professional experience, I have developed hands-on applications using Spring Boot and Angular, including CRUD operations, role-based authorization using Spring Security, and email integration using Spring Mail.
+
+I'm now looking for an opportunity where I can strengthen my backend development skills, contribute to enterprise applications, and expand my full-stack knowledge.
+
+
+
+
+My advice: Don't memorize it word for word. Understand the flow and deliver it naturally in 45–60 seconds.
+
+If they ask about Angular, say:
+"My hands-on experience is stronger on the backend. I have foundational knowledge of Angular concepts such as components, data binding, routing, services, and HTTP communication. I'm comfortable with the fundamentals and actively strengthening my practical knowledge."
+
+If they ask about DevOps, be specific about what you have actually done. You can mention exposure to CI/CD pipelines and GitHub Actions if that reflects your work, but don't claim that you independently designed or deployed the entire cloud infrastructure unless you did.
+
+2. Your preparation priorities
+This is how I'd divide your remaining preparation time.
+Priority distribution
+Spring Boot + Spring Security + JWT
+
+30%
+
+
+
+
+Spring Data JPA + Hibernate
+
+20%
+
+
+
+
+Core Java + Java 8
+
+15%
+
+
+
+
+SQL + Oracle
+
+15%
+
+
+
+
+AWS + DevOps
+
+15%
+
+
+
+
+Angular fundamentals
+
+5%
+
+
+
+
+
+Why this distribution? Vivek's topics are broad and technically deep, while Anisha's Angular questions are expected to be basic. Bikram's DevOps questions deserve preparation, but you should not sacrifice your stronger backend subjects.
+3. Topic-by-topic roadmap
+A. Anisha – Angular, Spring Boot, Oracle and DevOps
+Angular: prepare these first
+You don't need advanced Angular architecture tonight. Learn these concepts with one simple example each.
+Topic	What you must explain
+Component	Reusable UI building block with TypeScript, HTML and CSS
+Property binding	Pass a component value to an HTML property using [property]
+Event binding	Handle user actions using (event)
+Interpolation	Display component data using {{ }}
+Two-way binding	Synchronize UI and component data using [(ngModel)]
+Routing	Navigate between components without reloading the whole application
+Route guard	Control whether a user can navigate to a route
+Service	Reusable class for business logic or API communication
+Dependency injection	Angular provides required service instances
+HTTP interceptor	Intercept HTTP requests and responses, for example to attach JWT
+Parent to child	@Input()
+Child to parent	@Output() and EventEmitter
+
+Examples you should be able to write or explain:
+
+Property binding:
+<input [value]="userName">
+
+
+Event binding:
+<button (click)="saveUser()">Save</button>
+
+
+Interpolation:
+<h2>{{ userName }}</h2>
+
+
+Two-way binding:
+<input [(ngModel)]="userName">
+
+
+Parent to child:
+// Child component
+@Input() userName: string = '';
+
+
+<!-- Parent template -->
+<app-child [userName]="name"></app-child>
+
+
+Child to parent:
+// Child component
+@Output() userSelected = new EventEmitter<string>();
+
+selectUser() {
+  this.userSelected.emit('Udaya');
+}
+
+
+<!-- Parent template -->
+<app-child (userSelected)="receiveUser($event)"></app-child>
+
+
+Routing example:
+const routes: Routes = [
+  { path: 'home', component: HomeComponent },
+  { path: 'users', component: UsersComponent },
+  { path: 'login', component: LoginComponent }
+];
+
+
+Route guard: A guard decides whether navigation is allowed. For example, an authentication guard checks whether a user is logged in before allowing access to a protected route.
+
+Important: A route guard is only a frontend navigation control. Actual authorization must also be enforced by Spring Security on the backend.
+
+Angular JWT scenario: Use an HTTP interceptor to attach the token to outgoing requests:
+const token = localStorage.getItem('token');
+
+if (token) {
+  request = request.clone({
+    setHeaders: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+}
+
+
+For a modern Angular application, functional interceptors are also common. Know the concept even if you don't remember the exact syntax.
+Oracle SQL: prepare these queries
+You should be able to explain and write these without hesitation.
+
+1. Second-highest salary
+SELECT MAX(salary)
+FROM Employee
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM Employee
+);
+
+
+2. Find duplicate records
+SELECT email, COUNT(*)
+FROM Employee
+GROUP BY email
+HAVING COUNT(*) > 1;
+
+
+3. Employees earning more than average salary
+SELECT *
+FROM Employee
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM Employee
+);
+
+
+4. Highest salary in each department
+SELECT department_id, MAX(salary)
+FROM Employee
+GROUP BY department_id;
+
+
+5. Employee and manager names using self join
+SELECT e.name AS employee,
+       m.name AS manager
+FROM Employee e
+LEFT JOIN Employee m
+ON e.manager_id = m.employee_id;
+
+
+6. Find the third-highest distinct salary
+SELECT DISTINCT salary
+FROM Employee e1
+WHERE 2 = (
+    SELECT COUNT(DISTINCT salary)
+    FROM Employee e2
+    WHERE e2.salary > e1.salary
+);
+
+
+Also revise:
+- INNER JOIN vs LEFT JOIN vs RIGHT JOIN.
+- WHERE vs HAVING.
+- DELETE vs TRUNCATE vs DROP.
+- Primary key vs unique key vs foreign key.
+- Indexes and why they improve SELECT performance.
+- NVL, COALESCE, SYSDATE.
+- ROW_NUMBER(), RANK() and DENSE_RANK().
+- Normalization and transactions.
+B. Vivek – Your most important technical preparation
+1. Core Java
+Prepare these questions:
+1. Explain OOP concepts with examples.
+2. Abstract class vs interface.
+3. Method overloading vs overriding.
+4. == vs .equals().
+5. String vs StringBuilder vs StringBuffer.
+6. ArrayList vs LinkedList.
+7. HashMap internal working.
+8. HashMap vs Hashtable vs ConcurrentHashMap.
+9. HashSet vs TreeSet.
+10. Checked vs unchecked exceptions.
+11. Java 8 features.
+12. Stream API: map() vs flatMap(), filter(), collect().
+13. Functional interfaces and lambda expressions.
+14. Optional and why it is used.
+15. final, finally, and finalize().
+Especially important: HashMap internal working
+
+Your answer should cover:
+- HashMap stores data as key-value pairs.
+- It calculates the hash of the key.
+- The hash determines the bucket location.
+- If multiple keys map to the same bucket, a collision occurs.
+- It uses equals() to identify the correct key.
+- In modern Java, a heavily populated bucket can be converted from a linked list to a balanced tree under applicable conditions.
+2. Spring Boot
+Prepare these:
+Question	Core answer
+What is Spring Boot?	Simplifies Spring application development using auto-configuration and starter dependencies
+What is IoC?	Spring controls object creation and lifecycle
+What is DI?	Dependencies are provided to a class rather than created by it
+What is a Bean?	An object managed by the Spring container
+@Component vs @Service vs @Repository	Specialized component stereotypes with different semantic roles
+@SpringBootApplication	Combines configuration, auto-configuration and component scanning
+@RestController	Controller whose methods return response bodies, commonly JSON
+@RequestBody	Converts request body JSON into a Java object
+@PathVariable vs @RequestParam	Reads values from the URL path vs query parameters
+@ControllerAdvice	Centralized controller-level handling, such as global exception handling
+@ExceptionHandler	Handles specified exceptions in a handler method
+@Transactional	Defines a transactional boundary for database operations
+
+Know the difference between these HTTP status codes:
+Status	Meaning	Example
+200	OK	Successful GET
+201	Created	Resource created
+204	No Content	Successful DELETE with no response body
+400	Bad Request	Invalid request data
+401	Unauthorized	Missing or invalid authentication
+403	Forbidden	Authenticated user lacks permission
+404	Not Found	Resource does not exist
+409	Conflict	Duplicate or conflicting update
+500	Internal Server Error	Unexpected server-side failure
+503	Service Unavailable	Service temporarily unavailable
+
+3. Spring Security and JWT
+Must-master area
+You must be able to explain this entire flow:
+JWT authentication flow
+1. User logs in
+   
+   Sends username and password to the login API.
+2. Authentication
+   
+   Spring Security's AuthenticationManager delegates authentication to an AuthenticationProvider, commonly using UserDetailsService and a PasswordEncoder.
+3. Token generation
+   
+   After successful authentication, the application generates a signed JWT containing claims such as user ID, subject, roles and expiry.
+4. Client receives token
+   
+   The client sends it in the Authorization: Bearer header on protected requests.
+5. JWT filter
+   
+   A security filter extracts and validates the token's signature and expiry.
+6. Security context
+   
+   The authenticated principal and authorities are placed into the SecurityContext.
+7. Authorization
+   
+   Spring Security checks the user's roles and permissions before allowing access.
+
+The critical scenario Vivek may ask:
+
+"User 1 has a valid JWT. He tampers with the token to change the user ID to User 2. How will you prevent access?"
+
+Interview-ready answer:
+"JWT is digitally signed. If a user modifies the payload, the signature validation fails because the token no longer matches the signature. Spring Security rejects the request. Also, I would not trust a user ID supplied in the request body or URL for authorization. I would obtain the authenticated user's identity from the validated SecurityContext and verify that the requested resource belongs to that user. For privileged operations, I would additionally check the user's roles and permissions."
+
+That last part is especially important. A valid JWT is not enough to authorize access to every user's data.
+
+Other JWT scenarios to prepare:
+- What happens when a token expires?
+- How do you invalidate a JWT before its expiry?
+- What happens if a signing secret is compromised?
+- How do you implement refresh tokens?
+- What happens if the JWT is missing?
+- What happens if the JWT is valid but the user lacks the required role?
+- Why should passwords be hashed rather than encrypted?
+- What is the difference between authentication and authorization?
+4. Spring Data JPA and Hibernate
+Prepare these in depth:
+Topic	What you must know
+JPA vs Hibernate	JPA is a specification; Hibernate is an implementation
+CrudRepository vs JpaRepository	Basic CRUD vs additional JPA-specific capabilities
+save()	Persisting a new entity or merging an existing entity
+findById()	Fetching by primary key
+@Entity	Maps a Java class to a database entity/table
+@Id	Primary key
+@GeneratedValue	Primary-key generation strategy
+@OneToMany	One parent associated with many children
+Lazy vs Eager	Load relationship when accessed vs load eagerly
+Cascade	Propagates certain entity operations to related entities
+N+1 problem	One query for parent records plus additional queries for relationships
+@Transactional	Transaction boundary
+JPQL	Queries entity objects and their fields
+Native query	Executes database-specific SQL
+
+CrudRepository vs JpaRepository
+- CrudRepository provides basic CRUD operations such as save, findById, findAll, and delete.
+- JpaRepository extends the JPA repository hierarchy and adds capabilities such as flushing, batch deletion and JPA-specific operations, as well as pagination and sorting through its inherited interfaces.
+Pagination example:
+@GetMapping("/employees")
+public Page<Employee> getEmployees(
+        @RequestParam int page,
+        @RequestParam int size) {
+
+    Pageable pageable =
+        PageRequest.of(page, size, Sort.by("name").ascending());
+
+    return employeeRepository.findAll(pageable);
+}
+
+
+Filtering example:
+Page<Employee> findByDepartmentId(
+    Long departmentId,
+    Pageable pageable
+);
+
+
+You should explain that pagination avoids retrieving every record at once. Page includes total count information; Slice can be used when you only need to know whether another page exists.
+5. Spring Boot scenario questions
+These are the kinds of questions I would expect from an architect.
+
+Scenario 1: API returns 500. How do you debug it?
+"I would check the application logs and stack trace, identify the failing layer, check the service and repository interactions, verify database connectivity, and inspect the request data. After identifying the root cause, I would fix it, test the scenario and coordinate deployment."
+
+Scenario 2: API returns 403 instead of 401.
+"I would check whether the request is authenticated and whether the authenticated user's authorities satisfy the endpoint's authorization rules. A missing or invalid authentication normally results in 401, while an authenticated user without sufficient permissions gets 403. I would also inspect the security filter chain and exception handling configuration."
+
+Scenario 3: API is taking 10 seconds to respond.
+"I would inspect logs and measure where time is spent. I would check database query execution plans, missing indexes, N+1 queries, unnecessary external calls and inefficient service logic. Then I would optimize the bottleneck and compare response times."
+
+Scenario 4: Two users update the same record at the same time.
+"I would consider optimistic locking using JPA's @Version. When one transaction updates the record, its version increments. A second transaction attempting to update using an outdated version would fail with an optimistic locking conflict. I would handle that exception and return a suitable conflict response."
+
+Scenario 5: Database operation fails halfway through.
+"I would use @Transactional so related database operations succeed or roll back as one transaction. I would also handle the exception and ensure the client receives an appropriate error response."
+
+Scenario 6: A customer accesses another customer's claim by changing the claim ID in the URL.
+"I would fetch the authenticated user's ID from the SecurityContext and check ownership of the requested claim in the service layer. If it does not belong to that user, I would deny access, typically with 403 or a deliberate 404 policy. I would never rely only on the ID supplied in the URL."
+
+Scenario 7: The same request is submitted twice.
+"I would validate duplicates in the service layer and enforce an appropriate unique constraint in the database. For operations where clients may retry after network failures, I would consider an idempotency key."
+
+Scenario 8: A manager approves a claim, but the database update fails.
+"I would not return a successful approval response until the transaction commits. I would inspect the exception and database state, and ensure approval status and approval history are updated transactionally."
+
+Scenario 9: One API needs to return 100,000 records.
+"I would use pagination and filtering, select only the necessary columns where appropriate, and optimize database queries. I would avoid loading the entire dataset into application memory."
+
+Scenario 10: A user submits an expired policy claim.
+"I would fetch the policy in the service layer, validate its active status and expiry date against the applicable date, and reject the claim before creating the claim record."
+
+
+C. Bikram – DevOps and deployment
+Focus on concepts and the deployment sequence. Don't get lost in advanced infrastructure details.
+CI/CD pipeline
+You must explain:
+- What is a pipeline?
+- What is CI?
+- What is CD?
+- What is a build?
+- What is an artifact?
+- What is a deployment?
+- What is a rollback?
+- What is GitHub Actions?
+- What is the difference between continuous delivery and continuous deployment?
+A simple answer:
+"A CI/CD pipeline automates the process of building, testing and deploying an application. When developers push code to the repository, the pipeline can compile the application, run tests, package the application, build a Docker image, push it to a container registry and deploy it to the target environment."
+
+Docker, ECR, ECS and ALB
+Container deployment flow
+1. Developer pushes code
+   
+   Code is pushed to GitHub.
+2. Build application
+   
+   Maven builds the Spring Boot JAR and tests run.
+3. Docker image
+   
+   The application is packaged into a Docker image.
+4. Amazon ECR
+   
+   The image is pushed to Elastic Container Registry.
+5. Amazon ECS
+   
+   ECS runs containers using the image, according to the task definition and service configuration.
+6. Application Load Balancer
+   
+   ALB distributes incoming HTTP/HTTPS traffic to healthy targets.
+7. Route 53
+   
+   DNS maps your application domain to the ALB using an appropriate DNS record, commonly an alias record.
+
+Know these differences:
+Service	Purpose
+EC2	Virtual server
+ECS	Container orchestration
+ECR	Stores Docker images
+ALB	Distributes application traffic
+Route 53	DNS and domain routing
+S3	Object/file storage
+DynamoDB	Managed NoSQL database
+Lambda	Serverless compute
+SQS	Message queue
+EventBridge	Event routing and scheduling
+CloudWatch	Logs, metrics and monitoring
+
+AWS CDK
+This may be important because Bikram specifically mentioned it.
+
+What is AWS CDK?
+
+AWS Cloud Development Kit lets developers define cloud infrastructure using programming languages such as TypeScript, Python, Java and C#. CDK synthesizes that code into CloudFormation templates, which AWS CloudFormation uses to provision resources.
+
+How would you deploy an application using AWS CDK?
+
+Your answer should cover this sequence:
+1. Write CDK code defining the infrastructure.
+2. Define resources such as ECS cluster, task definition, ECR image reference, ALB, security groups and networking.
+3. Run cdk synth to generate the CloudFormation template.
+4. Run cdk diff to review the proposed infrastructure changes.
+5. Run cdk deploy to deploy the stack.
+6. Verify the ECS service, task health and ALB target health.
+7. Configure Route 53 DNS to point to the ALB.
+Useful commands:
+cdk init app --language typescript
+cdk synth
+cdk diff
+cdk deploy
+cdk destroy
+
+
+You don't need to claim that you have implemented this end-to-end if you haven't. Explain the process conceptually and be honest about your hands-on exposure.
+AWS scenario questions
+1. ECS task keeps stopping. What do you check?
+   - ECS service events, stopped task reason, CloudWatch logs, container exit code, image, environment variables, IAM permissions and resource limits.
+2. ALB returns 502.
+   - Target health, application port, target group configuration, security groups, container health and application logs.
+3. Domain is not opening, but ALB DNS works.
+   - Route 53 record, hosted zone, domain nameservers, record target and DNS propagation.
+4. Application needs to process messages asynchronously.
+   - SQS as a queue; a consumer such as Lambda or an ECS service processes messages.
+5. What is the purpose of EventBridge?
+   - Routes events between AWS services or applications and can trigger targets based on event patterns or schedules.
+6. Why use ECR with ECS?
+   - ECR stores container images; ECS runs containers using those images.
+7. EC2 vs ECS?
+   - EC2 provides virtual machines; ECS orchestrates container workloads. ECS can run tasks on EC2 capacity or Fargate.
+8. How do you avoid losing messages in SQS?
+   - Use appropriate visibility timeout, retries, dead-letter queues, idempotent consumers and monitoring.
+9. What happens if an ECS task fails?
+   - ECS service scheduling can replace failed tasks to maintain the desired count, assuming capacity and configuration allow it.
+10. What is an ECS task definition?
+    - A blueprint describing containers, images, ports, CPU/memory, environment settings, logging and IAM roles.
+4. Extra scenario questions an architect may ask
+These are worth practicing because they test whether you understand how multiple technologies work together.
+Scenario	What your answer should cover
+JWT is valid, but the user has been disabled	Check user status and reject access according to the application's security policy
+User changes their role in the JWT payload	Signature validation fails; roles must come from trusted authentication data
+Database is down	Handle connection exceptions, log the failure, return 503 where appropriate, and avoid exposing internal details
+A request creates a record but email sending fails	Separate the core database operation from email delivery; use retry or asynchronous messaging
+An S3 upload succeeds but the database insert fails	Handle the orphaned file with cleanup or a retry/compensation strategy
+Manager and senior manager approve simultaneously	Enforce approval sequence and current workflow state in the backend
+A manager tries to approve the same claim twice	Validate current status and use concurrency protection
+A query works in development but is slow in production	Compare data volume, execution plans, indexes, database configuration and query patterns
+Application works on one ECS task but not another	Check environment variables, image versions, configuration, networking and task logs
+ECS deployment introduces a broken version	Use health checks and deployment rollback mechanisms; verify the previous healthy version
+
+Three important concepts to add to your revision:
+- CORS: Browser security mechanism that controls which origins can access an API.
+- CSRF: Attack where a user's browser is tricked into making an unwanted authenticated request. Understand how CSRF protection relates to session-based authentication and stateless JWT APIs.
+- Idempotency: Repeating the same operation should not create unintended duplicate results.
+5. Your insurance project – prepare this properly
+Vivek may ask you to explain your project in depth. Don't just describe the technologies. Explain the business flow.
+Insurance claims application – request flow
+Customer submits claim through Angular
+
+Spring Boot REST Controller
+
+Service Layer – validations and approval workflow
+
+Repository / JPA
+
+Claim and policy records
+
+
+Amazon S3
+
+Uploaded documents
+
+
+
+
+Manager → Senior Manager → Head approval, depending on workflow
+Conceptual architecture based on the project details you've described. Don't claim components you haven't personally worked with.
+Practice explaining these questions:
+1. What happens when a customer submits a claim?
+2. How do you validate whether a policy has expired?
+3. How do you decide which manager should approve a claim?
+4. What happens if a manager rejects a claim?
+5. How do you prevent unauthorized users from viewing other customers' claims?
+6. What happens if a customer submits a duplicate claim?
+7. How are documents stored?
+8. What happens if a database operation fails?
+9. How do you handle exceptions?
+10. How do you test a change before production deployment?
+Remember: don't confuse claim approval with payment. They are separate processes.
+6. Your actual study schedule
+You have until tomorrow night. Use the following schedule as a realistic target, adjusting the hours if you have other commitments.
+Tonight – December 3
+Deep technical revision
+Duration	Focus
+60 min	Spring Boot fundamentals, annotations, REST APIs, exception handling
+75 min	Spring Security, JWT authentication and scenario questions
+60 min	Spring Data JPA, Hibernate, relationships, pagination, N+1
+45 min	Core Java and Java 8
+30 min	Oracle SQL queries
+
+
+Tomorrow – December 4
+Interview simulation and final revision
+Duration	Focus
+60 min	Angular concepts and code examples
+60 min	AWS: EC2, ECS, ECR, ALB, Route 53, Lambda, SQS, EventBridge
+45 min	AWS CDK and CI/CD deployment flow
+60 min	Mixed scenario-based technical mock
+30 min	Introduction, project explanation and HR questions
+15 min	Review weak answers
+
+
+Before the interview
+
+Stop learning new topics. Revise your notes, have a meal, and get yourself ready without rushing.
+
+7. Questions you should ask them
+Your uncle's suggestion is good. Asking about the actual role and responsibilities is important.
+
+I'd recommend asking this:
+Thank you for explaining the role. I would also like to understand what the day-to-day responsibilities would look like if I were selected.
+
+Would the role primarily involve backend development using Java and Spring Boot, or would it also include Angular development, AWS infrastructure, and deployment responsibilities?
+
+Also, what kind of projects or modules would I initially be working on?
+
+
+
+
+This is better than simply asking, "What work will I get?" It shows that you're thinking about the actual contribution expected from you.
+8. Final checklist – don't skip these
+Preparation tracker
+0/17
+
+
+
+[ ] Introduction – deliver naturally in under one minute
+[ ] Explain my insurance project end to end
+[ ] Java OOP, Collections, HashMap and Java 8 Streams
+[ ] Spring Boot annotations, IoC, DI and Bean lifecycle
+[ ] REST API status codes and exception handling
+[ ] Spring Security authentication and authorization
+[ ] JWT generation, validation, expiry and tampering scenarios
+[ ] JPA vs Hibernate and CrudRepository vs JpaRepository
+[ ] Lazy vs eager loading, N+1 and JOIN FETCH
+[ ] Pagination, sorting and filtering
+[ ] @Transactional and optimistic locking
+[ ] Oracle joins, subqueries, indexes and window functions
+[ ] Angular bindings, routing, guards, services and interceptors
+[ ] Docker, CI/CD, ECS, ECR, ALB and Route 53
+[ ] AWS CDK deployment sequence
+[ ] SQS, Lambda and EventBridge basics
+[ ] Prepare two questions to ask the interviewers
+
+
+My final advice
+Your interview has three different perspectives:
+- Anisha: Wants to know whether you can work across the technologies in the role.
+- Vivek: Wants to know whether you understand the technical decisions, implementation and failure scenarios.
+- Bikram: Wants to know whether you understand development pipelines and application deployment.
